@@ -11,20 +11,24 @@ int	check_lsf(t_set *set, unsigned int *lsf)
 	while (target)
 	{
 		i = set->stack_a->size;
-		while (lsf[i - 1] < lsf[0])
+		while (i > 0 && lsf[i - 1] < lsf[0])
 		{
 			target = target->prev;
 			--i;
-			if (target == set->stack_a->top)
+			if (!target || target == set->stack_a->top)
 				return (lsf[0]);
 		}
+		if (!target)
+			break;
+
 		tmp = target;
 		while (i--)
 		{
+			if (!target)
+				break;
+
 			if (lsf[i] == lsf[0])
 			{
-				// if (target->value == tmp->value)
-					// return (NULL);
 				if (target->value > tmp->value)
 					tmp = target;
 				else if (target->value < tmp->value)
@@ -32,15 +36,18 @@ int	check_lsf(t_set *set, unsigned int *lsf)
 			}
 			target = target->prev;
 		}
+		if (target)
+			target = target->prev;
 	}
 	return (lsf[0]);
 }
 
 unsigned int	lsf_to_jp(t_set *set, unsigned int *lsf, char *judge_pb)
 {
-	unsigned int i;
-	unsigned int j;
-	t_element *tmp;
+	unsigned int	i;
+	unsigned int	j;
+	unsigned int	rot;
+	t_element		*tmp;
 
 	i = 0;
 	j = lsf[0];
@@ -56,12 +63,13 @@ unsigned int	lsf_to_jp(t_set *set, unsigned int *lsf, char *judge_pb)
 		++i;
 	}
 	tmp = set->stack_a->last;
-	while (tmp != set->min_max->min)
+	while (tmp && tmp != set->min_max->min)
 	{
 		tmp = tmp->next;
-		++i;
+		++rot;
 	}
-	str_rotate(judge_pb, i);
+	if (tmp)
+		str_rotate(judge_pb, rot);
 	return (chr_count(judge_pb, 'a'));
 }
 
@@ -71,7 +79,7 @@ bool	cnf_lsf(t_set *set, char *judge_pb)
 	unsigned int *lsf;
 
 	i = 0;
-	lsf = (unsigned int *)ft_calloc(set->stack_a->size, sizeof(int));
+	lsf = (unsigned int *)ft_calloc(set->stack_a->size, sizeof(unsigned int));
 	if (!lsf)
 		return (false);
 	while (i < set->stack_a->size)

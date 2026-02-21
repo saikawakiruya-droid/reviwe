@@ -1,10 +1,14 @@
 #include "test_utils.h"
 
-t_move_rule_node	*prepare_move_list(t_move_rule_node *move_list)
+t_move_node_info	*prepare_move_list(void)
 {
-	move_list = ft_calloc(sizeof(t_move_rule_node), 1);
-	if (!move_list)
+	t_move_node_info	*info;
+
+	info = ft_calloc(1, sizeof(t_move_node_info));
+	if (!info)
 		return (NULL);
-	move_list->next = NULL;
-		return (move_list);
+
+	info->head = NULL;
+	info->tail = NULL;
+	return (info);
 }

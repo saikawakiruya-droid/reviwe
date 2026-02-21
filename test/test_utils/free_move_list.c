@@ -1,14 +1,18 @@
 #include "test_utils.h"
 
-void	free_move_list(t_move_rule_node *move_list)
+void	free_move_list(t_move_node_info *info)
 {
 	t_move_rule_node	*tmp;
+	t_move_rule_node	*next;
 
-	tmp = move_list;
-	while (tmp != NULL)
+	if (!info)
+		return ;
+	tmp = info->head;
+	while (tmp)
 	{
-		move_list = move_list->next;
+		next = tmp->next;
 		free(tmp);
+		tmp = next;
 	}
-	return ;
+	free(info);
 }

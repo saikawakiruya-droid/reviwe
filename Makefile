@@ -158,10 +158,6 @@ PREPARE_STACK_A_OBJ = $(PREPARE_STACK_A_DIR)/prepare_stack_a.o
 # ======================================
 # sort_and_print
 # ======================================
-SORT_SRC = \
-$(SORT_DIR)/sort_and_print.c \
-$(SORT_DIR)/pull_move_list.c
-
 LISF_SRC = \
 $(LISF_DIR)/lifs.c \
 $(LISF_DIR)/chr_count.c \
@@ -169,12 +165,17 @@ $(LISF_DIR)/cnf_lsf.c \
 $(LISF_DIR)/move_lsf.c \
 $(LISF_DIR)/str_rotate.c 
 
+SORT_SRC = \
+$(LISF_SRC)
+# $(SORT_ALGOLISM_DIR)/sort.c
+
 SORT_AND_ALGOLISM_SRC = \
 $(SORT_SRC) \
-$(LISF_SRC)
+$(SORT_AND_PRINT_DIR)/pull_move_list.c
+# $(SORT_AND_PRINT_DIR)/sort_and_print.c
 
-sort_and_algolism_OBJ = $(SORT_AND_ALGOLISM_SRC:.c=.o)
-TEST4_BIN = test4
+SORT_AND_ALGOLISM_OBJ = $(SORT_AND_ALGOLISM_SRC:.c=.o)
+
 
 # ======================================
 # test_utils
@@ -242,13 +243,15 @@ $(PRINTF_A): $(PRINTF_OBJS)
 $(TEST1_BIN): $(TEST1_OBJ) $(PRINTF_A) $(LIBFT_A)
 	$(CC) $(CFLAGS) $^ -o $@
 
+COMMON_OBJS = $(UTILS_OBJ) $(PRINTF_A) $(LIBFT_A)
+
 $(TEST2_BIN): $(TEST2_OBJ) $(PREPARE_STACK_A_OBJ) $(TEST_UTILS_OBJ) $(UTILS_OBJ) $(PRINTF_A) $(LIBFT_A)
 	$(CC) $(CFLAGS) $^ -o $@
 
 $(TEST3_BIN): $(TEST3_OBJ) $(PREPARE_STACK_A_OBJ) $(TEST_UTILS_OBJ) $(UTILS_OBJ) $(PRINTF_A) $(LIBFT_A)
 	$(CC) $(CFLAGS) $^ -o $@
 
-$(TEST4_BIN): $(TEST4_OBJ) $(LISF_OBJ) $(PREPARE_STACK_A_OBJ) $(TEST_UTILS_OBJ) $(UTILS_OBJ) $(PRINTF_A) $(LIBFT_A)
+$(TEST4_BIN): $(TEST4_OBJ) $(SORT_AND_ALGOLISM_OBJ) $(PREPARE_STACK_A_OBJ) $(TEST_UTILS_OBJ) $(COMMON_OBJS)
 	$(CC) $(CFLAGS) $^ -o $@
 
 %.o: %.c
@@ -267,6 +270,7 @@ clean:
 	$(TEST4_OBJ) \
 	$(UTILS_OBJ) \
 	$(PREPARE_STACK_A_OBJ) \
+	$(SORT_AND_ALGOLISM_OBJ) \
 	$(TEST_UTILS_OBJ)
 
 
